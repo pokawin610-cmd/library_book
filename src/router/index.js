@@ -1,6 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 
+
+
 const routes = [
   {
     path: '/',
@@ -33,49 +35,45 @@ const routes = [
     component: () => import(/* webpackChunkName: "about" */ '../views/Add_Employee.vue')
   },
   {
-    path: '/contact',
-    name: 'contact',
-    component: () => import(/* webpackChunkName: "about" */ '../views/contact.vue')
-  },
-  {
     path: '/customer_crud',
     name: 'customer_crud',
-    component: () => import(/* webpackChunkName: "about" */ '../views/Customer_crud.vue'),
-    meta: { requiresAuth: true }
-    
+    component: () => import(/* webpackChunkName: "about" */ '../views/Customer_crud.vue')
   },
   {
     path: '/employee_crud',
     name: 'employee_crud',
-    component: () => import(/* webpackChunkName: "about" */ '../views/Employee_crud.vue'),
-    meta: { requiresAuth: true }
-  },
-  {
-    path: '/contact_crud',
-    name: 'contact_crud',
-    component: () => import(/* webpackChunkName: "about" */ '../views/Contact_crud.vue')
-  },
-  {
-    path: '/product',
-    name: 'product',
-    component: () => import(/* webpackChunkName: "about" */ '../views/Product.vue'),
-    meta: { requiresAuth: true }
-  },
-  {
-    path: '/show_product',
-    name: 'show_product',
-    component: () => import(/* webpackChunkName: "about" */ '../views/Show_Product.vue')
-  },
-  {
-    path: '/assets',
-    name: 'assets',
-    component: () => import(/* webpackChunkName: "about" */ '../views/Asset.vue'),
-    meta: { requiresAuth: true }
+    component: () => import(/* webpackChunkName: "about" */ '../views/Employee_crud.vue')
   },
   {
     path: '/login',
     name: 'login',
     component: () => import(/* webpackChunkName: "about" */ '../views/Login.vue')
+  },
+  {
+    path: '/clogin',
+    name: 'clogin',
+    component: () => import(/* webpackChunkName: "about" */ '../views/C_Login.vue')
+  },
+  {
+    path: '/book',
+    name: 'book',
+    component: () => import(/* webpackChunkName: "about" */ '../views/Book.vue')
+  },
+  {
+    path: '/show_book',
+    name: 'show_book',
+    component: () => import(/* webpackChunkName: "about" */ '../views/Show_Book.vue')
+  },
+  {
+    path: '/Myloan',
+    name: 'Myloan',
+    component: () => import(/* webpackChunkName: "about" */ '../views/MyLoans.vue')
+  }
+  ,
+  {
+    path: '/LoanManage',
+    name: 'LoanManage',
+    component: () => import(/* webpackChunkName: "about" */ '../views/LoanManage.vue')
   }
   
 ]
@@ -84,6 +82,7 @@ const router = createRouter({
   history: createWebHistory(process.env.BASE_URL),
   routes
 })
+
 
 // ตรวจสอบสิทธิ์ก่อนเปลี่ยนหน้า
 router.beforeEach((to, from, next) => {

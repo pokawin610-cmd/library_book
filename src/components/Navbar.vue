@@ -1,7 +1,7 @@
 <template>
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-      <router-link class="navbar-brand fw-bold" to="/">Library</router-link>
+      <router-link class="navbar-brand fw-bold" to="/">BOOK LIBRARY</router-link>
       <button
         class="navbar-toggler"
         type="button"
@@ -10,112 +10,90 @@
       >
         <span class="navbar-toggler-icon"></span>
       </button>
+
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+
+          <!-- ================= ทุกคนเห็น ================= -->
           <li class="nav-item">
             <router-link class="nav-link" to="/">Home</router-link>
           </li>
-           <li class="nav-item">
-            <router-link class="nav-link" to="/customer">Customer</router-link>
-          </li>
-           <li class="nav-item">
-            <router-link class="nav-link" to="/employee">Employee</router-link>
-          </li>
-          <li class="nav-item">
-            <router-link class="nav-link" to="customer_crud">Customer_crud</router-link>
-          </li>
-          
-            <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Product
-          </a>
-          <ul class="dropdown-menu">
-            <li v-if="isLoggedIn"><a class="dropdown-item" href="/product">Product</a></li>
-            <li><a class="dropdown-item" href="/show_product">Show Product</a></li>
-            <li v-if="isLoggedIn"><a class="dropdown-item" href="/assets">assets</a></li>
-          </ul>
-        </li>
 
-         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Employee
-          </a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/employee">employee</a></li>
-            <li v-if="isLoggedIn"><a class="dropdown-item" href="/employee_crud">employee_crud</a></li>
-            <li v-if="isLoggedIn"><a class="dropdown-item" href="/contact_crud">contact_crud</a></li>
-            </ul>
-          </li>
+          <!-- ================= เมนูจัดการ (พนักงานเท่านั้น) ================= -->
+          <template v-if="isAdmin">
+            <li class="nav-item">
+              <router-link class="nav-link" to="/employee">Employee</router-link>
+            </li>
+            <li class="nav-item">
+              <router-link class="nav-link" to="/customer_crud">Customer</router-link>
+            </li>
+          </template>
 
+          <!-- ================= BOOK (ทุกคนเห็น / Product เฉพาะพนักงาน) ================= -->
           <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Register
-          </a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="/#">Register</a></li>
-            <li><a class="dropdown-item" href="/login">login</a></li>
-            <li><a class="dropdown-item" href="/#">contact_crud</a></li>
+            <a class="nav-link dropdown-toggle" href="#" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">
+              BOOK
+            </a>
+            <ul class="dropdown-menu">
+              <li><router-link class="dropdown-item" to="/show_book">Show Book</router-link></li>
+              <li><router-link class="dropdown-item" to="/Myloan">MyLoans</router-link></li>
+              <li v-if="isAdmin"><router-link class="dropdown-item" to="/book">Book</router-link></li>
+              <li v-if="isAdmin"><router-link class="dropdown-item" to="/LoanManage">Loan Manage</router-link></li>
             </ul>
           </li>
 
-          <!-- ================= Register ================= -->
-                    <!-- แสดงเฉพาะเมื่อยังไม่ Login -->
-                    <li class="nav-item dropdown" v-if="!isLoggedIn">
-                        <a
-                            class="nav-link dropdown-toggle"
-                            href="#"
-                            role="button"
-                            data-bs-toggle="dropdown"
-                        >
-                            Register
-                        </a>
+          <!-- ================= Employee (พนักงานเท่านั้น) ================= -->
+          <li class="nav-item dropdown" v-if="isAdmin">
+            <a class="nav-link dropdown-toggle" href="#" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">
+              Employee
+            </a>
+            <ul class="dropdown-menu">
+              <li><router-link class="dropdown-item" to="/employee_crud">employee</router-link></li>
+              <li><a class="dropdown-item" href="/add_employee">Register</a></li>
+            </ul>
+          </li>
 
-                        <ul class="dropdown-menu">
-                            <li>
-                                <a class="dropdown-item" href="/add_customer">
-                                    Register
-                                </a>
-                            </li>
+          <!-- ================= ยังไม่ Login ================= -->
+          <template v-if="!isLoggedIn">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button"
+                 data-bs-toggle="dropdown" aria-expanded="false">
+                Customer
+              </a>
+              <ul class="dropdown-menu">
+                <li><router-link class="dropdown-item" to="/add_customer">Register</router-link></li>
+                <li><router-link class="dropdown-item" to="/clogin">Login</router-link></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <router-link class="nav-link" to="/login">Employee Login</router-link>
+            </li>
+          </template>
 
-                            <li>
-                                <a class="dropdown-item" href="/login">
-                                    Login
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                </ul>
-
-                <!-- ================= User Information ================= -->
-                <!-- แสดงเฉพาะเมื่อ Login แล้ว -->
-                <div
-                    class="d-flex align-items-center ms-lg-3 mt-2 mt-lg-0"
-                    v-if="isLoggedIn"
-                >
-                    <span class="text-white me-3">
-                        <i class="bi bi-person-circle"></i>
-                        {{ userName }}
-                    </span>
-
-                    <button
-                        @click="logout"
-                        class="btn btn-danger btn-sm"
-                    >
-                        <i class="bi bi-box-arrow-right"></i>
-                        Logout
-                    </button>
-                </div>
-
-          
-
-           <li class="nav-item">
+          <!-- About (ลูกค้าที่ Login แล้วไม่ต้องเห็น) -->
+          <li class="nav-item" v-if="!isCustomer">
             <router-link class="nav-link" to="/about">About</router-link>
           </li>
 
-          
+        </ul>
 
-       
+        <!-- ================= ข้อมูลผู้ใช้ (Login แล้ว) ================= -->
+        <div class="d-flex align-items-center ms-lg-3 mt-2 mt-lg-0" v-if="isLoggedIn">
+          <span class="text-white me-3">
+            <i class="bi bi-person-circle"></i>
+            {{ userName }}
+            <span class="badge ms-1" :class="isAdmin ? 'bg-warning text-dark' : 'bg-info text-dark'">
+              {{ isAdmin ? "พนักงาน" : "สมาชิก" }}
+            </span>
+          </span>
+
+          <button @click="logout" class="btn btn-danger btn-sm">
+            <i class="bi bi-box-arrow-right"></i>
+            Logout
+          </button>
+        </div>
       </div>
     </div>
   </nav>
@@ -123,78 +101,75 @@
 
 <script>
 export default {
-    name: "Navbar",
+  name: "Navbar",
 
-    data() {
-        return {
-            // สถานะ Login
-            isLoggedIn: false,
+  data() {
+    return {
+      role: "",      // "" (ยังไม่ login) | "admin" | "customer"
+      userName: ""
+    };
+  },
 
-            // ชื่อผู้ใช้งาน
-            userName: ""
-        };
-    },
+  computed: {
+    isLoggedIn() { return this.role !== ""; },
+    isAdmin()    { return this.role === "admin"; },
+    isCustomer() { return this.role === "customer"; }
+  },
 
-    // ทำงานเมื่อ Component ถูกสร้าง
-    mounted() {
-        this.checkLogin();
-    },
+  mounted() {
+    this.checkLogin();
+  },
 
-    methods: {
+  methods: {
+    // ตรวจสอบสถานะ Login และบทบาท
+    checkLogin() {
+      if (
+        localStorage.getItem("role") === "customer" &&
+        localStorage.getItem("customerLogin") === "true"
+      ) {
+        this.role = "customer";
+      } else if (localStorage.getItem("adminLogin") === "true") {
+        this.role = "admin";
+      } else {
+        this.role = "";
+      }
 
-        // ตรวจสอบสถานะ Login
-        checkLogin() {
-
-            this.isLoggedIn =
-                localStorage.getItem("adminLogin") === "true";
-
-            if (this.isLoggedIn) {
-
-                try {
-                    // อ่านข้อมูลผู้ใช้
-                    const userData = localStorage.getItem("user");
-
-                    const user = userData
-                        ? JSON.parse(userData)
-                        : null;
-
-                    // กำหนดชื่อผู้ใช้
-                    this.userName =
-                        user?.name || user?.username || "Admin";
-
-                } catch (error) {
-                    this.userName = "Admin";
-                }
-
-            } else {
-                this.userName = "";
-            }
-        },
-
-        // ออกจากระบบ
-        logout() {
-
-            // ลบข้อมูล Login
-            localStorage.removeItem("adminLogin");
-            localStorage.removeItem("user");
-
-            // รีเซ็ตสถานะ
-            this.isLoggedIn = false;
-            this.userName = "";
-
-            // กลับหน้า Login
-            this.$router.push("/login");
+      if (this.role) {
+        try {
+          const userData = localStorage.getItem("user");
+          const user = userData ? JSON.parse(userData) : null;
+          this.userName =
+            user?.name || user?.username || (this.role === "admin" ? "Admin" : "Customer");
+        } catch (error) {
+          this.userName = this.role === "admin" ? "Admin" : "Customer";
         }
+      } else {
+        this.userName = "";
+      }
     },
 
-    // ตรวจสอบสถานะใหม่เมื่อเปลี่ยนหน้า
-    watch: {
-        '$route'() {
-            this.checkLogin();
-        }
+    // ออกจากระบบ
+    logout() {
+      const wasCustomer = this.isCustomer;
+
+      localStorage.removeItem("adminLogin");
+      localStorage.removeItem("customerLogin");
+      localStorage.removeItem("role");
+      localStorage.removeItem("user");
+
+      this.role = "";
+      this.userName = "";
+
+      // ลูกค้ากลับหน้า login ลูกค้า / พนักงานกลับหน้า login พนักงาน
+      this.$router.push(wasCustomer ? "/clogin" : "/login");
     }
+  },
+
+  // ตรวจสอบสถานะใหม่เมื่อเปลี่ยนหน้า
+  watch: {
+    "$route"() {
+      this.checkLogin();
+    }
+  }
 };
 </script>
-
-
-

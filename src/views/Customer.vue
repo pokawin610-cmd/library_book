@@ -68,7 +68,7 @@ export default {
     const fetchdata = async () => {
       try {
         // เรียก API (PHP)
-        const response = await fetch("http://localhost/project_week3/php_api/show_customer.php");
+        const response = await fetch("http://localhost/library_book/php_api/show_customer.php");
 
         // ตรวจสอบว่าการเรียกสำเร็จหรือไม่
         if (!response.ok) {

@@ -1,4 +1,3 @@
-
 <template>
     <div class="container">
         <div class="row justify-content-center align-items-center vh-100">
@@ -109,7 +108,7 @@ export default {
 
                 // เรียก PHP API ด้วย Fetch API
                 const response = await fetch(
-                    "http://localhost/project_week3/php_api/login.php",
+                    "http://localhost/library_book/php_api/login.php",
                     {
                         method: "POST",
 
@@ -127,8 +126,6 @@ export default {
                 // แปลง Response เป็น JSON
                 const data = await response.json();
 
-                console.log(data);
-
                 // ตรวจสอบ HTTP Status
                 if (!response.ok) {
                     throw new Error(
@@ -139,17 +136,11 @@ export default {
                 // ตรวจสอบผลการ Login
                 if (data.success) {
 
-                    localStorage.setItem(
-                        "adminLogin",
-                        "true"
-                    );
+                    localStorage.setItem("adminLogin", "true");
+                    localStorage.setItem("role", "admin");
+                    localStorage.removeItem("customerLogin");
+                    localStorage.setItem("user", JSON.stringify(data.user));
 
-                    localStorage.setItem(
-                        "user",
-                        JSON.stringify(data.user)
-                    );
-
-                    // ไปหน้าแรก
                     this.$router.push("/product");
 
                 } else {
