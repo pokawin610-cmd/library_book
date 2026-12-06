@@ -3,56 +3,49 @@
 
     <!-- ===== Hero ===== -->
     <section class="hero text-center">
-      <div class="container py-5">
-        <div class="hero-icon mb-3">📚</div>
-        <h1 class="display-5 fw-bold">BOOK LIBRARY</h1>
-        <p class="lead mb-4">ค้นหา เลือก และยืมหนังสือที่คุณชอบได้ง่าย ๆ ในที่เดียว</p>
+      <div class="container hero-inner">
+        <h1 class="hero-title">BOOK LIBRARY</h1>
+        <p class="hero-lead">ค้นหา เลือก และยืมหนังสือที่คุณชอบได้ง่าย ๆ ในที่เดียว</p>
 
         <div class="col-lg-6 mx-auto">
-          <div class="input-group input-group-lg shadow-sm">
+          <div class="search-pill">
             <input
               v-model="search"
               type="text"
-              class="form-control"
+              class="search-input"
               placeholder="ค้นหาชื่อเรื่อง หรือ ผู้แต่ง..."
             />
-            <button class="btn btn-warning px-4" @click="scrollTo('books')">ค้นหา</button>
+            <button class="btn-gold" @click="scrollTo('books')">ค้นหา</button>
           </div>
         </div>
 
-        <div class="mt-4 d-flex gap-2 justify-content-center flex-wrap">
-          <button class="btn btn-light btn-lg px-4" @click="scrollTo('books')">ดูหนังสือทั้งหมด</button>
-          <button class="btn btn-outline-light btn-lg px-4" @click="scrollTo('how-to')">วิธีการยืม</button>
+        <div class="hero-actions">
+          <button class="btn-hero-solid" @click="scrollTo('books')">ดูหนังสือทั้งหมด</button>
+          <button class="btn-hero-ghost" @click="scrollTo('how-to')">วิธีการยืม</button>
         </div>
 
         <!-- สถิติ -->
-        <div class="row g-3 justify-content-center mt-4">
-          <div class="col-4 col-md-2">
-            <div class="stat">
-              <div class="stat-num">{{ books.length }}</div>
-              <div class="stat-label">หนังสือทั้งหมด</div>
-            </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num">{{ books.length }}</div>
+            <div class="stat-label">หนังสือทั้งหมด</div>
           </div>
-          <div class="col-4 col-md-2">
-            <div class="stat">
-              <div class="stat-num">{{ countAvailable }}</div>
-              <div class="stat-label">ว่างให้ยืม</div>
-            </div>
+          <div class="stat">
+            <div class="stat-num">{{ countAvailable }}</div>
+            <div class="stat-label">ว่างให้ยืม</div>
           </div>
-          <div class="col-4 col-md-2">
-            <div class="stat">
-              <div class="stat-num">{{ countBorrowed }}</div>
-              <div class="stat-label">ถูกยืมอยู่</div>
-            </div>
+          <div class="stat">
+            <div class="stat-num">{{ countBorrowed }}</div>
+            <div class="stat-label">ถูกยืมอยู่</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===== รายการหนังสือ ===== -->
-    <section id="books" class="container py-5">
+    <section id="books" class="container books-section">
       <h2 class="section-title">รายการหนังสือ</h2>
-      <p class="text-muted mb-4">เลือกประเภทหรือสำนักพิมพ์เพื่อกรองรายการที่ต้องการ</p>
+
 
       <!-- ตัวกรอง -->
       <div class="filter-box mb-4">
@@ -76,18 +69,18 @@
             </select>
           </div>
           <div class="col-md-4">
-            <button class="btn btn-outline-secondary w-100" @click="clearFilter">ล้างตัวกรอง</button>
+            <button class="btn btn-clear w-100" @click="clearFilter">ล้างตัวกรอง</button>
           </div>
         </div>
       </div>
 
       <div v-if="loading" class="text-center py-5">
-        <div class="spinner-border text-primary"></div>
+        <div class="spinner-border" style="color: var(--main)"></div>
         <p class="mt-2">กำลังโหลดข้อมูล...</p>
       </div>
       <div v-if="error" class="alert alert-danger">{{ error }}</div>
 
-      <p v-if="!loading && !error" class="text-muted">พบหนังสือ {{ filteredBooks.length }} เล่ม</p>
+      <p v-if="!loading && !error" class="result-count">พบหนังสือ {{ filteredBooks.length }} เล่ม</p>
 
       <!-- การ์ดหนังสือ -->
       <div class="row g-4">
@@ -107,15 +100,15 @@
             </div>
 
             <div class="card-body d-flex flex-column">
-              <h6 class="card-title fw-bold mb-1">{{ book.title }}</h6>
-              <p class="text-muted small mb-2">โดย {{ book.author }}</p>
-              <div class="mb-2">
-                <span class="badge bg-info-subtle text-info-emphasis me-1">{{ book.type_name }}</span>
-                <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ book.publisher_name }}</span>
+              <h6 class="book-title">{{ book.title }}</h6>
+              <p class="book-author">โดย {{ book.author }}</p>
+              <div class="mb-3">
+                <span class="tag tag-type">{{ book.type_name }}</span>
+                <span class="tag tag-pub">{{ book.publisher_name }}</span>
               </div>
 
               <!-- ถ้าถูกยืม แสดงวันที่คาดว่าจะคืน -->
-              <p v-if="getStatus(book) === 'borrowed'" class="small text-danger mb-2">
+              <p v-if="getStatus(book) === 'borrowed'" class="due-note">
                 คาดว่าจะคืน: {{ dueOf(book) ? formatDate(dueOf(book)) : "ไม่ระบุ" }}
               </p>
 
@@ -134,10 +127,10 @@
     </section>
 
     <!-- ===== รายละเอียดการยืม ===== -->
-    <section id="how-to" class="how-section py-5">
+    <section id="how-to" class="how-section">
       <div class="container">
         <h2 class="section-title text-center">วิธีการยืมหนังสือ</h2>
-        <p class="text-muted text-center mb-5">ยืมง่าย ๆ เพียง 4 ขั้นตอน</p>
+        <p class="section-sub text-center mb-5">ยืมง่าย ๆ เพียง 4 ขั้นตอน</p>
 
         <div class="row g-4">
           <div v-for="(s, i) in steps" :key="i" class="col-md-6 col-lg-3">
@@ -154,10 +147,10 @@
           <!-- ระยะเวลายืม -->
           <div class="col-lg-6">
             <div class="info-card h-100">
-              <h5 class="fw-bold mb-3">⏱️ ระยะเวลาการยืม</h5>
-              <div class="d-flex gap-2 flex-wrap">
+              <h5 class="info-title">⏱️ ระยะเวลาการยืม</h5>
+              <div class="d-flex gap-3 flex-wrap">
                 <div v-for="o in loanOptions" :key="o.days" class="period-chip">
-                  <div class="fs-4 fw-bold">{{ o.days }}</div>
+                  <div class="period-num">{{ o.days }}</div>
                   <div class="small">วัน</div>
                 </div>
               </div>
@@ -168,7 +161,7 @@
           <!-- กติกา -->
           <div class="col-lg-6">
             <div class="info-card h-100">
-              <h5 class="fw-bold mb-3">📋 กติกาการยืม</h5>
+              <h5 class="info-title">📋 กติกาการยืม</h5>
               <ul class="rule-list mb-0">
                 <li>ต้อง <b>สมัครสมาชิกและเข้าสู่ระบบ</b> ก่อนจึงจะยืมได้</li>
                 <li>หนังสือที่ขึ้นสถานะ <b>"ถูกยืมแล้ว"</b> จะยืมไม่ได้จนกว่าจะมีการคืน</li>
@@ -204,7 +197,7 @@
               </div>
 
               <div class="col-md-8">
-                <h4 class="fw-bold">{{ selectedBook.title }}</h4>
+                <h4 class="modal-book-title">{{ selectedBook.title }}</h4>
                 <p class="text-muted">โดย {{ selectedBook.author }}</p>
                 <p class="mb-1"><b>ประเภท:</b> {{ selectedBook.type_name }}</p>
                 <p class="mb-1"><b>สำนักพิมพ์:</b> {{ selectedBook.publisher_name }}</p>
@@ -215,7 +208,7 @@
                   </span>
                 </p>
 
-                <p v-if="getStatus(selectedBook) === 'borrowed'" class="text-danger small">
+                <p v-if="getStatus(selectedBook) === 'borrowed'" class="due-note">
                   คาดว่าจะคืนวันที่:
                   {{ dueOf(selectedBook) ? formatDate(dueOf(selectedBook)) : "ไม่ระบุ" }}
                 </p>
@@ -534,88 +527,304 @@ export default {
 };
 </script>
 
+<!-- ฟอนต์ (ไม่ scoped) -->
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Prompt:wght@300;400;500;600&display=swap");
+</style>
+
 <style scoped>
-/* ===== สี ===== */
+/* ===== โทเคนสี (ธีมเดิม: อินดิโก้ + ม่วง เพิ่มทองแชมเปญเป็นจุดเด่น) ===== */
 .home {
+  --ink: #1e1b4b;
   --main: #4f46e5;
   --main-dark: #3730a3;
+  --violet: #7c3aed;
+  --gold: #c9a24b;
+  --gold-soft: #e7d4a0;
   --soft: #f5f6fb;
+  --line: rgba(30, 27, 75, 0.1);
+
+  font-family: "Prompt", "Segoe UI", Tahoma, sans-serif;
+  color: #2b2a4c;
+  background: #fff;
 }
 
 /* ===== Hero ===== */
 .hero {
-  background: linear-gradient(135deg, var(--main-dark), var(--main) 60%, #7c3aed);
+  position: relative;
+  color: #fff;
+  background:
+    radial-gradient(900px 420px at 88% -10%, rgba(124, 58, 237, 0.55), transparent 60%),
+    radial-gradient(700px 380px at 0% 115%, rgba(201, 162, 75, 0.2), transparent 60%),
+    linear-gradient(160deg, #1e1b4b 0%, #2e2a85 55%, #3730a3 100%);
+}
+.hero-inner {
+  padding-top: 5.5rem;
+  padding-bottom: 4.5rem;
+}
+.hero-title {
+  font-family: "Playfair Display", "Prompt", serif;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  letter-spacing: 0.14em;
+  margin-bottom: 1rem;
   color: #fff;
 }
-.hero-icon {
-  font-size: 3.5rem;
+.hero-lead {
+  font-weight: 300;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 2.25rem;
+}
+
+/* ช่องค้นหา */
+.search-pill {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 6px 6px 24px;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(231, 212, 160, 0.35);
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+.search-input::placeholder {
+  color: #9a98b8;
+}
+.btn-gold {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 2rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: linear-gradient(135deg, #e7d4a0, #c9a24b);
+  transition: filter 0.2s, transform 0.2s;
+}
+.btn-gold:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* ปุ่มใน hero */
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.btn-hero-solid,
+.btn-hero-ghost {
+  border-radius: 999px;
+  padding: 0.7rem 2rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn-hero-solid {
+  background: #fff;
+  color: var(--main-dark);
+  border: 1px solid #fff;
+}
+.btn-hero-solid:hover {
+  background: var(--gold-soft);
+  border-color: var(--gold-soft);
+}
+.btn-hero-ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+.btn-hero-ghost:hover {
+  border-color: var(--gold-soft);
+  color: var(--gold-soft);
+}
+
+/* สถิติ */
+.stats {
+  display: flex;
+  justify-content: center;
+  margin-top: 3.25rem;
 }
 .stat {
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 14px;
-  padding: 12px 6px;
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
+  border-left: 1px solid rgba(231, 212, 160, 0.35);
+}
+.stat:first-child {
+  border-left: 0;
 }
 .stat-num {
-  font-size: 1.8rem;
-  font-weight: 700;
+  font-family: "Playfair Display", serif;
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--gold-soft);
 }
 .stat-label {
-  font-size: 0.8rem;
-  opacity: 0.9;
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 4px;
 }
 
 /* ===== หัวข้อ ===== */
+.books-section {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
 .section-title {
-  font-weight: 700;
   position: relative;
-  display: inline-block;
-  margin-bottom: 4px;
+  display: block;
+  font-weight: 600;
+  font-size: 1.9rem;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.9rem;
 }
 .section-title::after {
   content: "";
-  display: block;
-  width: 50%;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--main);
-  margin-top: 6px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
 }
-.text-center .section-title::after {
-  margin-left: auto;
-  margin-right: auto;
+.section-title.text-center::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.section-sub {
+  color: #6b6a8c;
+  font-weight: 300;
+  margin-bottom: 1.75rem;
+}
+.section-sub.mb-5 {
+  margin-bottom: 3rem;
+}
+.result-count {
+  color: #6b6a8c;
+  font-size: 0.9rem;
 }
 
 /* ===== ตัวกรอง ===== */
 .filter-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 14px 34px -24px rgba(30, 27, 75, 0.35);
+}
+.filter-box .form-label {
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.filter-box .form-select {
+  border-radius: 10px;
+  border-color: var(--line);
+  padding: 0.6rem 0.9rem;
+}
+.filter-box .form-select:focus {
+  border-color: var(--main);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+.btn-clear {
+  border-radius: 10px;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  color: var(--main-dark);
   background: var(--soft);
-  border-radius: 16px;
-  padding: 20px;
+}
+.btn-clear:hover {
+  border-color: var(--gold);
+  color: var(--ink);
+  background: #fff;
+}
+
+/* ===== ปุ่ม (ใช้ตัวแปรของ Bootstrap 5.3 ให้เป็นธีมเดียวกัน) ===== */
+.home .btn-primary {
+  --bs-btn-bg: var(--main);
+  --bs-btn-border-color: var(--main);
+  --bs-btn-hover-bg: var(--ink);
+  --bs-btn-hover-border-color: var(--ink);
+  --bs-btn-active-bg: var(--ink);
+  --bs-btn-active-border-color: var(--ink);
+  --bs-btn-disabled-bg: var(--main);
+  --bs-btn-disabled-border-color: var(--main);
+  border-radius: 10px;
+  font-weight: 500;
+  padding: 0.6rem 1rem;
+}
+.home .btn-outline-primary {
+  --bs-btn-color: var(--main-dark);
+  --bs-btn-border-color: rgba(79, 70, 229, 0.35);
+  --bs-btn-hover-bg: var(--main);
+  --bs-btn-hover-border-color: var(--main);
+  --bs-btn-active-bg: var(--main);
+  --bs-btn-active-border-color: var(--main);
+  border-radius: 10px;
+}
+.home .btn-warning {
+  --bs-btn-color: var(--ink);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-active-color: var(--ink);
+  border: 0;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  background: linear-gradient(135deg, #e7d4a0, #c9a24b);
+}
+.home .btn-warning:hover {
+  filter: brightness(1.06);
+}
+.home .btn-success {
+  border-radius: 10px;
+  font-weight: 500;
+  padding: 0.7rem 1rem;
+}
+.home .btn-secondary {
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
 }
 
 /* ===== การ์ดหนังสือ ===== */
 .book-card {
-  border: none;
+  border: 1px solid var(--line);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s, box-shadow 0.2s;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(30, 27, 75, 0.06), 0 18px 32px -22px rgba(30, 27, 75, 0.4);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .book-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.2);
+  transform: translateY(-6px);
+  border-color: rgba(201, 162, 75, 0.55);
+  box-shadow: 0 1px 2px rgba(30, 27, 75, 0.06), 0 28px 40px -20px rgba(55, 48, 163, 0.45);
+}
+.book-card .card-body {
+  padding: 1.1rem 1.1rem 1.2rem;
 }
 .cover {
   position: relative;
-  height: 240px;
-  background: #e9ecf5;
+  height: 260px;
+  background: linear-gradient(160deg, #ecebf8, #d9d6f0);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
 }
 .cover-modal {
-  height: 280px;
-  border-radius: 12px;
+  height: 300px;
+  border-radius: 14px;
+  box-shadow: 0 20px 30px -20px rgba(30, 27, 75, 0.55);
 }
 .cover img {
   position: absolute;
@@ -625,84 +834,208 @@ export default {
   object-fit: cover;
 }
 .cover-empty {
-  color: #9aa1b5;
+  color: #9a98b8;
   font-size: 0.85rem;
 }
 
 /* ป้ายสถานะบนรูปปก */
 .status-badge {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.78rem;
-  font-weight: 600;
+  top: 12px;
+  left: 12px;
+  padding: 4px 13px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
   color: #fff;
   z-index: 2;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5);
 }
-.st-available { background: #16a34a; }
-.st-borrowed  { background: #dc2626; }
-.st-closed    { background: #6b7280; }
+.st-available { background: rgba(21, 128, 61, 0.92); }
+.st-borrowed  { background: rgba(185, 28, 28, 0.92); }
+.st-closed    { background: rgba(75, 85, 99, 0.92); }
 
 /* สีป้ายใน modal */
-.bg-st-available { background: #16a34a; }
-.bg-st-borrowed  { background: #dc2626; }
+.bg-st-available { background: #15803d; }
+.bg-st-borrowed  { background: #b91c1c; }
 .bg-st-closed    { background: #6b7280; }
 
-.return-preview {
+.book-title {
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 0.25rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+}
+.book-author {
+  color: #6b6a8c;
+  font-size: 0.85rem;
+  font-weight: 300;
+  margin-bottom: 0.75rem;
+}
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-right: 4px;
+  margin-bottom: 4px;
+}
+.tag-type {
   background: #eef2ff;
-  border-left: 4px solid var(--main);
-  border-radius: 8px;
-  padding: 10px 14px;
+  color: var(--main-dark);
+}
+.tag-pub {
+  background: #faf5e4;
+  color: #8a6a1f;
+}
+.due-note {
+  font-size: 0.82rem;
+  color: #b91c1c;
+  margin-bottom: 0.75rem;
 }
 
 /* ===== ส่วนวิธีการยืม ===== */
 .how-section {
-  background: var(--soft);
+  padding: 5rem 0;
+  background:
+    radial-gradient(600px 300px at 100% 0%, rgba(124, 58, 237, 0.08), transparent 60%),
+    var(--soft);
 }
 .step-card {
   position: relative;
   background: #fff;
-  border-radius: 16px;
-  padding: 28px 18px 20px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 2rem 1.25rem 1.5rem;
+  box-shadow: 0 18px 34px -26px rgba(30, 27, 75, 0.45);
 }
 .step-num {
   position: absolute;
-  top: -14px;
+  top: -16px;
   left: 50%;
   transform: translateX(-50%);
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: var(--main);
-  color: #fff;
-  font-weight: 700;
-  line-height: 30px;
+  background: var(--ink);
+  color: var(--gold-soft);
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  line-height: 32px;
+  border: 1px solid var(--gold);
 }
 .step-icon {
   font-size: 2.2rem;
-  margin-bottom: 8px;
+  margin-bottom: 0.6rem;
+}
+.step-card h6 {
+  color: var(--ink);
 }
 .info-card {
   background: #fff;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: 0 18px 34px -26px rgba(30, 27, 75, 0.45);
+}
+.info-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 1.1rem;
 }
 .period-chip {
-  width: 90px;
+  width: 92px;
   text-align: center;
-  padding: 12px 0;
-  border-radius: 14px;
-  background: #eef2ff;
-  color: var(--main-dark);
+  padding: 14px 0;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #1e1b4b, #3730a3);
+  color: #fff;
+}
+.period-num {
+  font-family: "Playfair Display", serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--gold-soft);
 }
 .rule-list {
   padding-left: 1.2rem;
 }
 .rule-list li {
-  margin-bottom: 8px;
+  margin-bottom: 0.6rem;
+  line-height: 1.7;
+}
+.rule-list li::marker {
+  color: var(--gold);
+}
+
+/* ===== Modal ===== */
+.modal-content {
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -30px rgba(30, 27, 75, 0.6);
+}
+.modal-header {
+  color: #fff;
+  border-bottom: 0;
+  background: linear-gradient(135deg, #1e1b4b, #3730a3);
+}
+.modal-header .modal-title {
+  font-weight: 500;
+}
+.modal-header .btn-close {
+  filter: invert(1) grayscale(1) brightness(2);
+}
+.modal-body {
+  padding: 1.5rem;
+}
+.modal-book-title {
+  font-weight: 600;
+  color: var(--ink);
+}
+.return-preview {
+  background: #faf5e4;
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #5c4710;
+}
+
+/* ===== มือถือ ===== */
+@media (max-width: 575.98px) {
+  .hero-inner {
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+  }
+  .stat {
+    padding: 0 1rem;
+  }
+  .stat-num {
+    font-size: 1.9rem;
+  }
+  .cover {
+    height: 220px;
+  }
+}
+
+/* ===== เคารพการตั้งค่าลดการเคลื่อนไหว ===== */
+@media (prefers-reduced-motion: reduce) {
+  .book-card,
+  .btn-gold,
+  .btn-hero-solid,
+  .btn-hero-ghost {
+    transition: none;
+  }
+  .book-card:hover {
+    transform: none;
+  }
 }
 </style>
